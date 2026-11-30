@@ -24,19 +24,22 @@ my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT
 
 #convert the snowpark dataframe into as pandas dataframe so that we can use the loc function
 pd_df = my_dataframe.to_pandas()
-st.dataframe(pd_df)
-st.stop()
+# st.dataframe(pd_df)
+# st.stop()
 
 ingredients_list = st.multiselect('Choose upto 5 incredients', my_dataframe, max_selections=5)
 # st.selectbox('choose fruit', my_dataframe)
 
 if(ingredients_list):
-    st.write(ingredients_list)
+    #st.write(ingredients_list)
     st.text(ingredients_list)
 
     ingredients_string= ''
     for each_fruit in ingredients_list:
         ingredients_string+= each_fruit+ ' '
+        search_on=pd_df.loc[pd_df['FRUIT_NAME'] == each_fruit, 'SEARCH_ON'].iloc[0]
+        st.write('The search value for ', each_fruit,' is ', search_on, '.')
+        st.subHeader(each_fruit + ' Nutrition Information')
         smoothiefroot_response= requests.get("https://my.smoothiefroot.com/api/fruit/" +each_fruit)
         sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
