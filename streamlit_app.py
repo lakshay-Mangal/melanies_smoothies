@@ -19,7 +19,12 @@ name_on_order = st.text_input('Name on Smoothie')
 st.write('The name on the smoothie will be ',name_on_order)
 
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
-st.dataframe(data= my_dataframe, use_container_width=True)
+#st.dataframe(data= my_dataframe, use_container_width=True)
+#st.stop()
+
+#convert the snowpark dataframe into as pandas dataframe so that we can use the loc function
+pd_df = my_dataframe.to_pandas()
+st.dataframe(pd_df)
 st.stop()
 
 ingredients_list = st.multiselect('Choose upto 5 incredients', my_dataframe, max_selections=5)
